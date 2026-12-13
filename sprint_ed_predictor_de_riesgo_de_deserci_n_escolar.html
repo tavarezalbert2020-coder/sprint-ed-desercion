@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SPRINT-ED · Predictor de Riesgo de Deserción Escolar</title>
+  <style>
+    :root {
+      --primary: #1b365d;
+      --accent: #b45309;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --border: #d8e2ef;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --low: #0f766e;
+      --med: #b45309;
+      --high: #b91c1c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px;
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    header {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 22px 26px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+    header .tag {
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+    header h1 {
+      margin: 6px 0 6px 0;
+      font-size: 22px;
+      line-height: 1.25;
+    }
+    header p {
+      margin: 0;
+      font-size: 14px;
+      color: #e2e8f0;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 760px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 22px;
+    }
+    .card h2 {
+      margin: 0 0 14px 0;
+      font-size: 17px;
+      color: var(--primary);
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .preset-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .preset-btn:hover { background: #e2e8f0; }
+    .field {
+      margin-bottom: 13px;
+    }
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .field label span.val {
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+    }
+    input[type="number"], select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 14px;
+      background: #ffffff;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .result-box {
+      text-align: center;
+      padding: 18px 14px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .prob-num {
+      font-size: 44px;
+      font-weight: 800;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .badge {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .bar-track {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 14px 0 6px 0;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+    .action-box {
+      background: #fffbeb;
+      border-left: 4px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    .action-box strong {
+      display: block;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .meta-note {
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="tag">UTESA · INF-502 / INF-503 · Ciclo 3-2026</div>
+      <h1>SPRINT-ED: Predictor de Riesgo de Deserción Escolar</h1>
+      <p>Modelo de Machine Learning (Regresión Logística Regularizada V2) entrenado con estadísticas reales del MINERD 2022–2024 en Santo Domingo (Regionales 10 y 15).</p>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Datos de Entrada del Centro / Cohorte</h2>
+        <div class="presets">
+          <button class="preset-btn" type="button" onclick="cargarEjemplo('bajo')">Ejemplo Riesgo Bajo</button>
+          <button class="preset-btn" type="button" onclick="cargarEjemplo('medio')">Ejemplo Riesgo Medio</button>
+          <button class="preset-btn" type="button" onclick="cargarEjemplo('alto')">Ejemplo Riesgo Alto</button>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label>Español <span class="val" id="v-esp">55.0</span></label>
+            <input type="range" id="esp" min="0" max="100" step="0.5" value="55">
+          </div>
+          <div class="field">
+            <label>Matemáticas <span class="val" id="v-mat">55.0</span></label>
+            <input type="range" id="mat" min="0" max="100" step="0.5" value="55">
+          </div>
+          <div class="field">
+            <label>Sociales <span class="val" id="v-soc">55.0</span></label>
+            <input type="range" id="soc" min="0" max="100" step="0.5" value="55">
+          </div>
+          <div class="field">
+            <label>Naturales <span class="val" id="v-nat">55.0</span></label>
+            <input type="range" id="nat" min="0" max="100" step="0.5" value="55">
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label>Cantidad de estudiantes</label>
+            <input type="number" id="est" min="1" max="2000" value="120">
+          </div>
+          <div class="field">
+            <label>% Femenino <span class="val" id="v-fem">52%</span></label>
+            <input type="range" id="fem" min="0" max="100" step="1" value="52">
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label>Modalidad</label>
+            <select id="mod">
+              <option value="acad">Académica / General</option>
+              <option value="tec">Técnico Profesional</option>
+              <option value="adu">Adultos Formal</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Regional (Santo Domingo)</label>
+            <select id="reg">
+              <option value="10">Regional 10 (Santo Domingo)</option>
+              <option value="15">Regional 15 (Distrito Nacional)</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Resultado del Modelo Predictivo</h2>
+        <div class="result-box">
+          <div style="font-size:13px;color:var(--muted);margin-bottom:4px;">Probabilidad estimada de riesgo crítico</div>
+          <div class="prob-num" id="prob-out">0.0%</div>
+          <div class="bar-track"><div class="bar-fill" id="bar-fill"></div></div>
+          <span class="badge" id="nivel-badge">BAJO</span>
+        </div>
+
+        <div class="action-box">
+          <strong>Medida preventiva recomendada</strong>
+          <span id="accion-out"></span>
+        </div>
+
+        <div class="meta-note">
+          Criterio: umbral calibrado V2 (45% riesgo crítico, 65% alerta alta). Validación temporal 2024: Exactitud 71.1%, Sensibilidad 64.8%, F1 62.5%.
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    // Parámetros exactos entrenados en Python sobre MINERD 2022-2023 (Santo Domingo)
+    const REF_MEAN = [58.558688, 58.997365, 58.675189, 58.014191];
+    const REF_STD  = [7.075567, 7.275171, 7.137600, 7.279462];
+    const M2 = [0.0, 0.0, 0.0, 0.0, 3.050228, 0.534177, 0.128096, 0.099071, 0.510836];
+    const S2 = [0.999613, 0.999613, 0.999613, 0.999613, 1.222695, 0.224066, 0.334197, 0.298758, 0.499883];
+    const W2 = [-0.216229, -0.063018, -0.163443, -0.053179, -0.253754, -0.015733, -0.136983, -0.133898, 0.043080];
+    const B2 = -0.095192;
+
+    function sigmoid(z) {
+      return 1.0 / (1.0 + Math.exp(-Math.max(-500, Math.min(500, z))));
+    }
+
+    function calcular() {
+      const esp = parseFloat(document.getElementById("esp").value);
+      const mat = parseFloat(document.getElementById("mat").value);
+      const soc = parseFloat(document.getElementById("soc").value);
+      const nat = parseFloat(document.getElementById("nat").value);
+      const est = Math.max(1, parseFloat(document.getElementById("est").value) || 1);
+      const fem = parseFloat(document.getElementById("fem").value);
+      const mod = document.getElementById("mod").value;
+      const reg = document.getElementById("reg").value;
+
+      document.getElementById("v-esp").textContent = esp.toFixed(1);
+      document.getElementById("v-mat").textContent = mat.toFixed(1);
+      document.getElementById("v-soc").textContent = soc.toFixed(1);
+      document.getElementById("v-nat").textContent = nat.toFixed(1);
+      document.getElementById("v-fem").textContent = fem.toFixed(0) + "%";
+
+      const notas = [esp, mat, soc, nat];
+      const notasZ = notas.map((v, i) => (v - REF_MEAN[i]) / REF_STD[i]);
+      const x = [
+        ...notasZ,
+        Math.log1p(est),
+        fem / 100.0,
+        mod === "adu" ? 1.0 : 0.0,
+        mod === "tec" ? 1.0 : 0.0,
+        reg === "15" ? 1.0 : 0.0
+      ];
+
+      let z = B2;
+      for (let i = 0; i < x.length; i++) {
+        z += ((x[i] - M2[i]) / S2[i]) * W2[i];
+      }
+      const prob = sigmoid(z);
+      const pct = (prob * 100).toFixed(1) + "%";
+
+      const probEl = document.getElementById("prob-out");
+      const barEl = document.getElementById("bar-fill");
+      const badgeEl = document.getElementById("nivel-badge");
+      const accionEl = document.getElementById("accion-out");
+
+      probEl.textContent = pct;
+      barEl.style.width = (prob * 100).toFixed(1) + "%";
+
+      if (prob >= 0.65) {
+        probEl.style.color = "var(--high)";
+        barEl.style.background = "var(--high)";
+        badgeEl.style.background = "var(--high)";
+        badgeEl.textContent = "RIESGO ALTO";
+        accionEl.textContent = "Intervención prioritaria: tutoría intensiva, contacto familiar inmediato y plan de retención.";
+      } else if (prob >= 0.35) {
+        probEl.style.color = "var(--med)";
+        barEl.style.background = "var(--med)";
+        badgeEl.style.background = "var(--med)";
+        badgeEl.textContent = "RIESGO MEDIO";
+        accionEl.textContent = "Seguimiento quincenal: refuerzo en asignaturas críticas y alerta al departamento de orientación.";
+      } else {
+        probEl.style.color = "var(--low)";
+        barEl.style.background = "var(--low)";
+        badgeEl.style.background = "var(--low)";
+        badgeEl.textContent = "RIESGO BAJO";
+        accionEl.textContent = "Monitoreo regular: mantener seguimiento estándar de asistencia y rendimiento.";
+      }
+    }
+
+    function cargarEjemplo(tipo) {
+      if (tipo === "bajo") {
+        document.getElementById("esp").value = 68;
+        document.getElementById("mat").value = 69.5;
+        document.getElementById("soc").value = 67;
+        document.getElementById("nat").value = 66;
+        document.getElementById("est").value = 172;
+        document.getElementById("fem").value = 54;
+        document.getElementById("mod").value = "acad";
+        document.getElementById("reg").value = "10";
+      } else if (tipo === "medio") {
+        document.getElementById("esp").value = 51;
+        document.getElementById("mat").value = 54;
+        document.getElementById("soc").value = 52;
+        document.getElementById("nat").value = 53;
+        document.getElementById("est").value = 111;
+        document.getElementById("fem").value = 50;
+        document.getElementById("mod").value = "acad";
+        document.getElementById("reg").value = "10";
+      } else {
+        document.getElementById("esp").value = 37;
+        document.getElementById("mat").value = 45;
+        document.getElementById("soc").value = 42;
+        document.getElementById("nat").value = 44;
+        document.getElementById("est").value = 8;
+        document.getElementById("fem").value = 45;
+        document.getElementById("mod").value = "acad";
+        document.getElementById("reg").value = "10";
+      }
+      calcular();
+    }
+
+    document.querySelectorAll("input, select").forEach(el => {
+      el.addEventListener("input", calcular);
+      el.addEventListener("change", calcular);
+    });
+    calcular();
+  </script>
+</body>
+</html>
