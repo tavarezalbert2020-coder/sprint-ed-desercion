@@ -26,10 +26,7 @@
       line-height: 1.5;
       padding: 24px 16px;
     }
-    .container {
-      max-width: 920px;
-      margin: 0 auto;
-    }
+    .container { max-width: 960px; margin: 0 auto; }
     header {
       background: var(--primary);
       color: #ffffff;
@@ -44,24 +41,15 @@
       color: #cbd5e1;
       font-weight: 600;
     }
-    header h1 {
-      margin: 6px 0 6px 0;
-      font-size: 22px;
-      line-height: 1.25;
-    }
-    header p {
-      margin: 0;
-      font-size: 14px;
-      color: #e2e8f0;
-    }
+    header h1 { margin: 6px 0; font-size: 22px; line-height: 1.25; }
+    header p { margin: 0; font-size: 14px; color: #e2e8f0; }
     .grid {
       display: grid;
       grid-template-columns: 1.25fr 1fr;
       gap: 20px;
+      margin-bottom: 20px;
     }
-    @media (max-width: 760px) {
-      .grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -75,26 +63,30 @@
       border-bottom: 2px solid var(--border);
       padding-bottom: 8px;
     }
-    .presets {
+    .presets, .batch-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
       margin-bottom: 16px;
+      align-items: center;
     }
-    .preset-btn {
+    .btn, .preset-btn {
       border: 1px solid var(--border);
       background: #f8fafc;
       color: var(--primary);
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 600;
-      padding: 6px 10px;
+      padding: 8px 12px;
       border-radius: 6px;
       cursor: pointer;
     }
-    .preset-btn:hover { background: #e2e8f0; }
-    .field {
-      margin-bottom: 13px;
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
     }
+    .btn:hover, .preset-btn:hover { opacity: 0.9; }
+    .field { margin-bottom: 13px; }
     .field label {
       display: flex;
       justify-content: space-between;
@@ -102,14 +94,8 @@
       font-weight: 600;
       margin-bottom: 4px;
     }
-    .field label span.val {
-      color: var(--primary);
-      font-variant-numeric: tabular-nums;
-    }
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--primary);
-    }
+    .field label span.val { color: var(--primary); font-variant-numeric: tabular-nums; }
+    input[type="range"] { width: 100%; accent-color: var(--primary); }
     input[type="number"], select {
       width: 100%;
       padding: 8px 10px;
@@ -118,11 +104,7 @@
       font-size: 14px;
       background: #ffffff;
     }
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .result-box {
       text-align: center;
       padding: 18px 14px;
@@ -131,21 +113,15 @@
       border: 1px solid var(--border);
       margin-bottom: 16px;
     }
-    .prob-num {
-      font-size: 44px;
-      font-weight: 800;
-      line-height: 1.1;
-      font-variant-numeric: tabular-nums;
-    }
+    .prob-num { font-size: 44px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
     .badge {
       display: inline-block;
       margin-top: 8px;
-      padding: 5px 14px;
+      padding: 4px 12px;
       border-radius: 999px;
       color: #ffffff;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.03em;
     }
     .bar-track {
       width: 100%;
@@ -155,11 +131,7 @@
       overflow: hidden;
       margin: 14px 0 6px 0;
     }
-    .bar-fill {
-      height: 100%;
-      width: 0%;
-      transition: width 0.25s ease, background 0.25s ease;
-    }
+    .bar-fill { height: 100%; width: 0%; transition: width 0.25s ease, background 0.25s ease; }
     .action-box {
       background: #fffbeb;
       border-left: 4px solid var(--accent);
@@ -167,16 +139,13 @@
       border-radius: 6px;
       font-size: 14px;
     }
-    .action-box strong {
-      display: block;
-      color: var(--accent);
-      margin-bottom: 4px;
-    }
-    .meta-note {
-      margin-top: 14px;
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .action-box strong { display: block; color: var(--accent); margin-bottom: 4px; }
+    .meta-note { margin-top: 12px; font-size: 12px; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    th { background: var(--primary); color: #ffffff; }
+    tbody tr:nth-child(even) { background: #f8fafc; }
+    .table-wrap { overflow-x: auto; }
   </style>
 </head>
 <body>
@@ -189,7 +158,7 @@
 
     <div class="grid">
       <section class="card">
-        <h2>Datos de Entrada del Centro / Cohorte</h2>
+        <h2>Evaluación Individual (Centro / Cohorte)</h2>
         <div class="presets">
           <button class="preset-btn" type="button" onclick="cargarEjemplo('bajo')">Ejemplo Riesgo Bajo</button>
           <button class="preset-btn" type="button" onclick="cargarEjemplo('medio')">Ejemplo Riesgo Medio</button>
@@ -264,10 +233,26 @@
         </div>
       </section>
     </div>
+
+    <section class="card">
+      <h2>Carga Masiva desde Excel / CSV (Múltiples Centros)</h2>
+      <p style="font-size:13.5px;color:var(--muted);margin-top:0;">
+        Descarga la plantilla, llénala en Excel y guárdala como <strong>CSV (delimitado por comas o punto y coma)</strong> para evaluar todos los centros automáticamente.
+      </p>
+      <div class="batch-actions">
+        <button class="btn" type="button" onclick="descargarPlantilla()">1. Descargar plantilla CSV</button>
+        <label class="btn btn-primary" style="display:inline-block;">
+          2. Subir archivo CSV
+          <input type="file" id="csv-file" accept=".csv" style="display:none;" onchange="procesarCSV(event)">
+        </label>
+        <button class="btn" type="button" id="btn-exportar" style="display:none;" onclick="descargarResultados()">3. Descargar resultados (.csv)</button>
+      </div>
+      <div id="batch-status" class="meta-note"></div>
+      <div class="table-wrap" id="batch-table-wrap"></div>
+    </section>
   </div>
 
   <script>
-    // Parámetros exactos entrenados en Python sobre MINERD 2022-2023 (Santo Domingo)
     const REF_MEAN = [58.558688, 58.997365, 58.675189, 58.014191];
     const REF_STD  = [7.075567, 7.275171, 7.137600, 7.279462];
     const M2 = [0.0, 0.0, 0.0, 0.0, 3.050228, 0.534177, 0.128096, 0.099071, 0.510836];
@@ -275,8 +260,33 @@
     const W2 = [-0.216229, -0.063018, -0.163443, -0.053179, -0.253754, -0.015733, -0.136983, -0.133898, 0.043080];
     const B2 = -0.095192;
 
+    let ultimoResultadoCSV = [];
+
     function sigmoid(z) {
       return 1.0 / (1.0 + Math.exp(-Math.max(-500, Math.min(500, z))));
+    }
+
+    function predecir(esp, mat, soc, nat, est, fem, mod, reg) {
+      const notasZ = [esp, mat, soc, nat].map((v, i) => (v - REF_MEAN[i]) / REF_STD[i]);
+      const x = [
+        ...notasZ,
+        Math.log1p(Math.max(1, est)),
+        fem / 100.0,
+        mod === "adu" ? 1.0 : 0.0,
+        mod === "tec" ? 1.0 : 0.0,
+        reg === "15" ? 1.0 : 0.0
+      ];
+      let z = B2;
+      for (let i = 0; i < x.length; i++) {
+        z += ((x[i] - M2[i]) / S2[i]) * W2[i];
+      }
+      const prob = sigmoid(z);
+      if (prob >= 0.65) {
+        return { prob, nivel: "RIESGO ALTO", color: "var(--high)", accion: "Intervención prioritaria: tutoría intensiva, contacto familiar inmediato y plan de retención." };
+      } else if (prob >= 0.35) {
+        return { prob, nivel: "RIESGO MEDIO", color: "var(--med)", accion: "Seguimiento quincenal: refuerzo en asignaturas críticas y alerta al departamento de orientación." };
+      }
+      return { prob, nivel: "RIESGO BAJO", color: "var(--low)", accion: "Monitoreo regular: mantener seguimiento estándar de asistencia y rendimiento." };
     }
 
     function calcular() {
@@ -295,86 +305,118 @@
       document.getElementById("v-nat").textContent = nat.toFixed(1);
       document.getElementById("v-fem").textContent = fem.toFixed(0) + "%";
 
-      const notas = [esp, mat, soc, nat];
-      const notasZ = notas.map((v, i) => (v - REF_MEAN[i]) / REF_STD[i]);
-      const x = [
-        ...notasZ,
-        Math.log1p(est),
-        fem / 100.0,
-        mod === "adu" ? 1.0 : 0.0,
-        mod === "tec" ? 1.0 : 0.0,
-        reg === "15" ? 1.0 : 0.0
-      ];
-
-      let z = B2;
-      for (let i = 0; i < x.length; i++) {
-        z += ((x[i] - M2[i]) / S2[i]) * W2[i];
-      }
-      const prob = sigmoid(z);
-      const pct = (prob * 100).toFixed(1) + "%";
+      const res = predecir(esp, mat, soc, nat, est, fem, mod, reg);
+      const pct = (res.prob * 100).toFixed(1) + "%";
 
       const probEl = document.getElementById("prob-out");
       const barEl = document.getElementById("bar-fill");
       const badgeEl = document.getElementById("nivel-badge");
-      const accionEl = document.getElementById("accion-out");
 
       probEl.textContent = pct;
-      barEl.style.width = (prob * 100).toFixed(1) + "%";
-
-      if (prob >= 0.65) {
-        probEl.style.color = "var(--high)";
-        barEl.style.background = "var(--high)";
-        badgeEl.style.background = "var(--high)";
-        badgeEl.textContent = "RIESGO ALTO";
-        accionEl.textContent = "Intervención prioritaria: tutoría intensiva, contacto familiar inmediato y plan de retención.";
-      } else if (prob >= 0.35) {
-        probEl.style.color = "var(--med)";
-        barEl.style.background = "var(--med)";
-        badgeEl.style.background = "var(--med)";
-        badgeEl.textContent = "RIESGO MEDIO";
-        accionEl.textContent = "Seguimiento quincenal: refuerzo en asignaturas críticas y alerta al departamento de orientación.";
-      } else {
-        probEl.style.color = "var(--low)";
-        barEl.style.background = "var(--low)";
-        badgeEl.style.background = "var(--low)";
-        badgeEl.textContent = "RIESGO BAJO";
-        accionEl.textContent = "Monitoreo regular: mantener seguimiento estándar de asistencia y rendimiento.";
-      }
+      probEl.style.color = res.color;
+      barEl.style.width = (res.prob * 100).toFixed(1) + "%";
+      barEl.style.background = res.color;
+      badgeEl.style.background = res.color;
+      badgeEl.textContent = res.nivel;
+      document.getElementById("accion-out").textContent = res.accion;
     }
 
     function cargarEjemplo(tipo) {
       if (tipo === "bajo") {
-        document.getElementById("esp").value = 68;
-        document.getElementById("mat").value = 69.5;
-        document.getElementById("soc").value = 67;
-        document.getElementById("nat").value = 66;
-        document.getElementById("est").value = 172;
-        document.getElementById("fem").value = 54;
-        document.getElementById("mod").value = "acad";
-        document.getElementById("reg").value = "10";
+        document.getElementById("esp").value = 68; document.getElementById("mat").value = 69.5;
+        document.getElementById("soc").value = 67; document.getElementById("nat").value = 66;
+        document.getElementById("est").value = 172; document.getElementById("fem").value = 54;
+        document.getElementById("mod").value = "acad"; document.getElementById("reg").value = "10";
       } else if (tipo === "medio") {
-        document.getElementById("esp").value = 51;
-        document.getElementById("mat").value = 54;
-        document.getElementById("soc").value = 52;
-        document.getElementById("nat").value = 53;
-        document.getElementById("est").value = 111;
-        document.getElementById("fem").value = 50;
-        document.getElementById("mod").value = "acad";
-        document.getElementById("reg").value = "10";
+        document.getElementById("esp").value = 51; document.getElementById("mat").value = 54;
+        document.getElementById("soc").value = 52; document.getElementById("nat").value = 53;
+        document.getElementById("est").value = 111; document.getElementById("fem").value = 50;
+        document.getElementById("mod").value = "acad"; document.getElementById("reg").value = "10";
       } else {
-        document.getElementById("esp").value = 37;
-        document.getElementById("mat").value = 45;
-        document.getElementById("soc").value = 42;
-        document.getElementById("nat").value = 44;
-        document.getElementById("est").value = 8;
-        document.getElementById("fem").value = 45;
-        document.getElementById("mod").value = "acad";
-        document.getElementById("reg").value = "10";
+        document.getElementById("esp").value = 37; document.getElementById("mat").value = 45;
+        document.getElementById("soc").value = 42; document.getElementById("nat").value = 44;
+        document.getElementById("est").value = 8; document.getElementById("fem").value = 45;
+        document.getElementById("mod").value = "acad"; document.getElementById("reg").value = "10";
       }
       calcular();
     }
 
-    document.querySelectorAll("input, select").forEach(el => {
+    function descargarPlantilla() {
+      const contenido = [
+        "Centro,Espanol,Matematicas,Sociales,Naturales,Estudiantes,Pct_Femenino,Modalidad,Regional",
+        "Liceo Ejemplo A,68,69.5,67,66,172,54,Academica,10",
+        "Centro Ejemplo B,51,54,52,53,111,50,Academica,10",
+        "Politecnico Ejemplo C,37,45,42,44,8,45,Adultos,15"
+      ].join("\n");
+      const blob = new Blob([contenido], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "plantilla_sprint_ed.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function procesarCSV(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const texto = e.target.result.trim();
+        const lineas = texto.split(/\r?\n/).filter(l => l.trim() !== "");
+        if (lineas.length < 2) {
+          document.getElementById("batch-status").textContent = "El archivo no contiene filas de datos.";
+          return;
+        }
+        const sep = lineas[0].includes(";") ? ";" : ",";
+        ultimoResultadoCSV = [];
+        let html = "<table><thead><tr><th>Centro</th><th>Probabilidad</th><th>Nivel</th><th>Medida preventiva</th></tr></thead><tbody>";
+
+        for (let i = 1; i < lineas.length; i++) {
+          const cols = lineas[i].split(sep).map(c => c.trim());
+          if (cols.length < 9) continue;
+          const centro = cols[0];
+          const esp = parseFloat(cols[1]) || 0;
+          const mat = parseFloat(cols[2]) || 0;
+          const soc = parseFloat(cols[3]) || 0;
+          const nat = parseFloat(cols[4]) || 0;
+          const est = parseFloat(cols[5]) || 1;
+          const fem = parseFloat(cols[6]) || 50;
+          const modTxt = (cols[7] || "").toLowerCase();
+          const mod = modTxt.includes("adu") ? "adu" : (modTxt.includes("tec") || modTxt.includes("téc") ? "tec" : "acad");
+          const reg = String(cols[8]).includes("15") ? "15" : "10";
+
+          const res = predecir(esp, mat, soc, nat, est, fem, mod, reg);
+          const pct = (res.prob * 100).toFixed(1) + "%";
+          ultimoResultadoCSV.push([centro, pct, res.nivel, res.accion]);
+          html += `<tr>
+            <td><strong>${centro}</strong></td>
+            <td><strong>${pct}</strong></td>
+            <td><span class="badge" style="margin:0;background:${res.color};">${res.nivel}</span></td>
+            <td>${res.accion}</td>
+          </tr>`;
+        }
+        html += "</tbody></table>";
+        document.getElementById("batch-table-wrap").innerHTML = html;
+        document.getElementById("batch-status").textContent = `Se procesaron ${ultimoResultadoCSV.length} registros correctamente.`;
+        document.getElementById("btn-exportar").style.display = ultimoResultadoCSV.length ? "inline-block" : "none";
+      };
+      reader.readAsText(file, "UTF-8");
+    }
+
+    function descargarResultados() {
+      const filas = [["Centro", "Probabilidad", "Nivel", "Medida_Preventiva"], ...ultimoResultadoCSV];
+      const csv = filas.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "resultados_riesgo_sprint_ed.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    document.querySelectorAll("input[type='range'], input[type='number'], select").forEach(el => {
       el.addEventListener("input", calcular);
       el.addEventListener("change", calcular);
     });
